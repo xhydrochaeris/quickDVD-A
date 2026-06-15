@@ -1,4 +1,4 @@
-﻿#quickDVD-A v1.0
+﻿#quickDVD-A v1.1
 
 $CHKRDME = "Check out the read me for important information you may have missed!"
 $WNDWCLS = "This window will close in 15 seconds"
@@ -18,7 +18,7 @@ function Chk-Get {
 }
 
 "-------------------------------"
-"-quickDVD-A v1.0   2023.09.23 -"
+"-quickDVD-A v1.1   2023.09.26 -"
 "-------------------------------"
 ''
 "Weclome to quickDVD-A!"
@@ -83,12 +83,22 @@ Start-Process -FilePath $FB2KPATH -ArgumentList ($DVDDRIVE + "AUDIO_TS\" + $fOpe
 ''
 #2/2 start DVDdecrypter and copy VTS
 Write-Host "Part 2/3" -BackgroundColor Magenta
-"This part will rip the DVD video portion."
-"Note that DVD-Decrypter may throw a few errors after ripping is done. Just hit OK on them until it closes."
-Read-Host -Prompt "Hit enter to start DVD Decrypter."
-New-Item -Path ($RIPTEMP + "VIDEO_TS") -ItemType Directory
-Write-Host "Waiting for DVD Decrypter to terminate..." -ForegroundColor Yellow
-Start-Process -FilePath $DVDDECR -ArgumentList ('/mode file /src "' + $DVDDRIVE + '" /dest "' + $RIPTEMP + 'VIDEO_TS\" /start /close') -Wait
+Write-Host "Checking if VIDEO_TS exists..." -ForegroundColor Yellow
+if (Test-Path ($DVDDRIVE + "VIDEO_TS\")){
+    $HASVTS = True
+    Write-Host "VIDEO_TS found!" -ForegroundColor Green
+    "This part will rip the DVD video portion."
+    "Note that DVD-Decrypter may throw a few errors after ripping is done. Just hit OK on them until it closes."
+    Read-Host -Prompt "Hit enter to start DVD Decrypter."
+    New-Item -Path ($RIPTEMP + "VIDEO_TS") -ItemType Directory
+    Write-Host "Waiting for DVD Decrypter to terminate..." -ForegroundColor Yellow
+    Start-Process -FilePath $DVDDECR -ArgumentList ('/mode file /src "' + $DVDDRIVE + '" /dest "' + $RIPTEMP + 'VIDEO_TS\" /start /close') -Wait
+}
+else{
+    $HASVTS = False
+    Write-Host "Disc has no VIDEO_TS folder" -ForegroundColor Yellow
+}
+
 
 ""
 Write-Host "Part 3/3" -BackgroundColor Magenta
@@ -100,11 +110,13 @@ foreach ($objFile in Get-ChildItem ($DVDDRIVE + "AUDIO_TS\")) {
         (Get-Item ($RIPTEMP + "AUDIO_TS\" + $objFile.Name)).LastAccessTime=($objFile.LastAccessTime)
     }
 }
-foreach ($objFile in Get-ChildItem ($DVDDRIVE + "VIDEO_TS\")) {
-    if (Test-Path ($RIPTEMP + "VIDEO_TS\" + $objFile.Name)){
-        (Get-Item ($RIPTEMP + "VIDEO_TS\" + $objFile.Name)).CreationTime=($objFile.CreationTime)
-        (Get-Item ($RIPTEMP + "VIDEO_TS\" + $objFile.Name)).LastWriteTime=($objFile.LastWriteTime)
-        (Get-Item ($RIPTEMP + "VIDEO_TS\" + $objFile.Name)).LastAccessTime=($objFile.LastAccessTime)
+if ($HASVTS){
+    foreach ($objFile in Get-ChildItem ($DVDDRIVE + "VIDEO_TS\")) {
+        if (Test-Path ($RIPTEMP + "VIDEO_TS\" + $objFile.Name)){
+            (Get-Item ($RIPTEMP + "VIDEO_TS\" + $objFile.Name)).CreationTime=($objFile.CreationTime)
+            (Get-Item ($RIPTEMP + "VIDEO_TS\" + $objFile.Name)).LastWriteTime=($objFile.LastWriteTime)
+            (Get-Item ($RIPTEMP + "VIDEO_TS\" + $objFile.Name)).LastAccessTime=($objFile.LastAccessTime)
+        }
     }
 }
 

@@ -1,5 +1,5 @@
 -READ ME, ALL OF ME!-------------------------
--quickDVD-A v1.0                            -
+-quickDVD-A v1.1                            -
 -sloppyright 2023 by xhydrochaeris          -
 -special thanks to jiggy & voodooninjamunky -
 ---------------------------------------------
@@ -55,7 +55,8 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 7. Test the ISO by playing it in VLC media player and in foobar2000. If both work, you have a perfect ISO rip of your DVD-A!
 
-
+-CHANGELOG-----
+v1.1 now detects if your disc doesn't have a VIDEO_TS folder and avoids copying VIDEO_TS if it doesn't
 
 -POSSIBLY UPCOMING FEATURES FOR FUTURE VERSIONS-----
 v1.0 is very simple and just barely does the job. However, future versions will likely expand the functionality of the script. Possible future enhancemens include:
