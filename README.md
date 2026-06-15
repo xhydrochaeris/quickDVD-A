@@ -1,4 +1,4 @@
-# quickDVD-A v1.1.1
+# quickDVD-A v1.2
 
 WARNING: This only works on Windows. DVDDecrypter and ImgBurn are both broken on Wine, so a cross-platform implementation is currently impossible due to those dependencies. I am working on a Python-based version with a simple GUI and cross-platform libraries, but ***do not expect it to be done anytime soon***
 
@@ -44,9 +44,19 @@ Once ripping has finished, the TEMP folder will be deleted from your specified r
 
 Test the ISO by playing it in VLC media player and in foobar2000. If both work, you have a perfect ISO rip of your DVD-A!
 
-## --CHANGELOG-----
-v1.1.1 Changed README, updated component binaries
+## Changelog
+### v1.2
+- Made paths.txt parsing more tolerant of missing "\" at the end of Rip destination folder path.
+- Also made checks to ensure the DVD drive letter path is correct.
+- Also now create "TEMP\AUDIO_TS\" in advance as newer versions of FB2K don't like it when the copy destination doesn't exist
+- Fixed stupid "$HAS_VTS = True/False" blunder (True/False don't exist in powershell)
+- Added partial execution detection to continue progress in case something goes wrong
 
-v1.1 now detects if your disc doesn't have a VIDEO_TS folder and avoids copying VIDEO_TS if it doesn't
+### v1.1.1
+- Changed README, updated component binaries
 
+### v1.1
+- now detects if your disc doesn't have a VIDEO_TS folder and avoids copying VIDEO_TS if it doesn't
+
+## Special Thanks
 Special thanks to billonius & voodooninjamunky
