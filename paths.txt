@@ -1,0 +1,5 @@
+dvd-drive-path: D:\
+rip-destination: W:\folder\
+fb2k-path: C:\Program Files (x86)\foobar2000\foobar2000.exe
+dvddecrypt-path: C:\Program Files (x86)\DVD Decrypter\DVDDecrypter.exe
+imgburn-path: C:\Program Files (x86)\ImgBurn\ImgBurn.exe
