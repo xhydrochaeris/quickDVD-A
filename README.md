@@ -36,7 +36,7 @@ Run Windows PowerShell (NOT Windows PowerShell ISE) from the Start Menu and past
 `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
 
 Right-click the "quickDVD-A.ps1" script and Run with PowerShell. Follow all instructions as they are given by the program.
-  - DO NOT close the script
+  - DO NOT close the script unless you get an "Out of system resources" error in DVD Decrypter
   - DO NOT close any programs opened by the script (i.e. foobar2000, imgburn, dvd decrypter)
   - DO NOT mess with any files/folders created by the script
 
@@ -45,6 +45,9 @@ Once ripping has finished, the TEMP folder will be deleted from your specified r
 Test the ISO by playing it in VLC media player and in foobar2000. If both work, you have a perfect ISO rip of your DVD-A!
 
 ## Changelog
+### v1.3-running
+- DVD now ejected automatically at the end of ripping process
+
 ### v1.2
 - Made paths.txt parsing more tolerant of missing "\" at the end of Rip destination folder path.
 - Also made checks to ensure the DVD drive letter path is correct.

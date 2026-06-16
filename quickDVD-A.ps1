@@ -166,6 +166,8 @@ Start-Process -FilePath $IMGBURNPATH -ArgumentList ('/mode build /src "' + $RIPT
 Remove-Item -Path $RIPTEMP -Recurse
 Remove-Item -Path ($RIPDEST + $VOLUMELABEL + '.mds')
 Write-Host "Rip Successfully Completed!!!" -ForegroundColor Green
+$driveEject = New-Object -comObject Shell.Application
+$driveEject.Namespace(17).ParseName($DVDDRIVE[0] + ":").InvokeVerb("Eject")
 Invoke-Item $RIPDEST
 Start-Sleep -Seconds 10
 
