@@ -1,4 +1,4 @@
-# quickDVD-A v1.2
+# quickDVD-A v1.3 (prerelease)
 
 WARNING: This only works on Windows. DVDDecrypter and ImgBurn are both broken on Wine, so a cross-platform implementation is currently impossible due to those dependencies. I am working on a Python-based version with a simple GUI and cross-platform libraries, but ***do not expect it to be done anytime soon***
 
@@ -36,7 +36,7 @@ Run Windows PowerShell (NOT Windows PowerShell ISE) from the Start Menu and past
 `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
 
 Right-click the "quickDVD-A.ps1" script and Run with PowerShell. Follow all instructions as they are given by the program.
-  - DO NOT close the script unless you get an "Out of system resources" error in DVD Decrypter
+  - DO NOT close the script (unless you get an "Out of system resources" error in DVD Decrypter)
   - DO NOT close any programs opened by the script (i.e. foobar2000, imgburn, dvd decrypter)
   - DO NOT mess with any files/folders created by the script
 

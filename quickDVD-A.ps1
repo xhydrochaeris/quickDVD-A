@@ -17,9 +17,9 @@ function Chk-Get {
     }
 }
 
-"-------------------------------"
-"-quickDVD-A v1.2   2026.06.15 -"
-"-------------------------------"
+"----------------------------------"
+"-quickDVD-A v1.3(pre) 2026.06.15 -"
+"----------------------------------"
 ''
 "Weclome to quickDVD-A!"
 Write-Host "Checking paths.txt..." -ForegroundColor Yellow
